@@ -204,9 +204,8 @@ public class LangManager {
             return fallback;
         }
         if (!configured.matches(ASCII_COMMAND) && warnedCommands.add(key)) {
-            plugin.getLogger().warning("Command name '" + configured + "' for '" + key
-                    + "' contains non-ASCII characters - it may not be typeable on every client. '"
-                    + fallback + "' is registered as a second option.");
+            plugin.getLogger().info("Command '" + configured + "' is not ASCII - English '" + fallback
+                    + "' is registered as a second option.");
         }
         return configured;
     }
