@@ -1,0 +1,80 @@
+lang-version: 4
+language-name: Русский
+
+# Кириллические команды ненадёжны в Minecraft, поэтому для ru используются
+# английские имена команд, а сообщения - русские.
+commands:
+  register: register
+  login: login
+  admin: authadmin
+
+admin-commands:
+  unregister: unregister
+  forcelogin: forcelogin
+  changepassword: changepassword
+  reload: reload
+
+messages:
+  register-prompt: "<yellow>Сначала зарегистрируйтесь: <white>/{command} [пароль] [пароль]</white></yellow>"
+  login-prompt: "<yellow>Сначала войдите: <white>/{command} [пароль]</white></yellow>"
+  prompt-blocked: "<yellow>Сначала выполните <white>/{command}</white>, чтобы двигаться!</yellow>"
+  timeout-warning: "<red>Войдите в течение {seconds} секунд, иначе вы будете кикнуты!</red>"
+  already-registered: "<red>Вы уже зарегистрированы!</red>"
+  not-registered: "<red>Вы ещё не зарегистрированы!</red>"
+  already-logged-in: "<red>Вы уже вошли!</red>"
+  not-logged-in: "<red>Сначала войдите!</red>"
+  register-success: "<green>Регистрация успешна! Добро пожаловать!</green>"
+  login-success: "<green>Вы вошли!</green>"
+  session-restored: "<green>С возвращением, вы вошли автоматически!</green>"
+  wrong-password: "<red>Неверный пароль! Осталось попыток: <white>{attempts}</white>.</red>"
+  passwords-dont-match: "<red>Пароли не совпадают!</red>"
+  password-too-short: "<red>Пароль должен быть не короче {min} символов!</red>"
+  password-too-long: "<red>Пароль должен быть не длиннее {max} символов!</red>"
+  password-weak: "<red>Этот пароль слишком легко угадать!</red>"
+  password-same-as-username: "<red>Пароль не может совпадать с ником!</red>"
+  password-no-spaces: "<red>Пароль не может содержать пробелы!</red>"
+  locked-out: "<red>Слишком много попыток! Повторите через {minutes} мин.</red>"
+  usage-register: "<red>Использование: /{command} [пароль] [пароль]</red>"
+  usage-login: "<red>Использование: /{command} [пароль]</red>"
+  no-permission: "<red>У вас нет прав!</red>"
+  player-not-found: "<red>Игрок {player} не найден!</red>"
+  admin-unregistered: "<green>{player} удалён из регистрации!</green>"
+  admin-forced-login: "<green>{player} принудительно авторизован!</green>"
+  admin-password-changed: "<green>Пароль изменён для {player}!</green>"
+  admin-usage: "<red>Использование: /{command} <{unregister}|{forcelogin}|{changepassword}|{reload}> <игрок> [пароль]</red>"
+  kick-timeout: "<red>Вы не успели войти!</red>"
+  kick-too-many-attempts: "<red>Слишком много неверных попыток, повторите через {minutes} мин!</red>"
+  kick-ip-limit: "<red>Слишком много аккаунтов с вашего IP!</red>"
+  premium-warning: "<gold>TrAuth: Сервер в online-mode. На премиум-серверах авторизация не нужна!</gold>"
+  command-conflict: "<gold>TrAuth: Обнаружен другой плагин авторизации, возможны конфликты команд!</gold>"
+  lang-missing: "<gold>TrAuth: Языковой файл '{lang}' не найден, используется en!</gold>"
+  restart-required: "<gold>TrAuth: Перезапустите сервер, чтобы применить смену языка!</gold>"
+  players-only: "<red>Эта команда доступна только игрокам!</red>"
+  kick-anti-bot: "<red>Слишком много подключений с вашего IP, попробуйте позже!</red>"
+  captcha-prompt: "<yellow>Напишите ответ в чат: <white>{question} = ?</white></yellow>"
+  captcha-wrong: "<red>Неверный ответ! Осталось попыток: <white>{attempts}</white>.</red>"
+  captcha-success: "<green>Капча решена!</green>"
+  kick-captcha: "<red>Слишком много неверных ответов на капчу!</red>"
+  actionbar-timeout: "<yellow>{seconds} сек до входа</yellow>"
+  reload-success: "<green>Конфигурация перезагружена!</green>"
+  title-captcha: "<gold>КАПЧА</gold>"
+  title-captcha-sub: "<yellow>{question} = ?</yellow>"
+
+  title-register: "<gold>РЕГИСТРАЦИЯ</gold>"
+  title-register-sub: "<yellow>/{command} [пароль] [пароль]</yellow>"
+  title-login: "<gold>ВХОД</gold>"
+  title-login-sub: "<yellow>/{command} [пароль]</yellow>"
+  title-registered: "<green>РЕГИСТРАЦИЯ ЗАВЕРШЕНА!</green>"
+  title-registered-sub: "<gray>Добро пожаловать, приятной игры!</gray>"
+  title-logged-in: "<green>ВЫ ВОШЛИ!</green>"
+  title-logged-in-sub: "<gray>Приятной игры!</gray>"
+  title-wrong-password: "<red>НЕВЕРНЫЙ ПАРОЛЬ!</red>"
+  title-wrong-password-sub: "<gray>Осталось попыток: {attempts}</gray>"
+  title-locked: "<dark_red>ЗАБЛОКИРОВАНО!</dark_red>"
+  title-locked-sub: "<gray>Повторите через {minutes} мин.</gray>"
+  title-weak-password: "<red>СЛАБЫЙ ПАРОЛЬ!</red>"
+  title-weak-password-sub: "<gray>Выберите пароль сложнее</gray>"
+  title-passwords-dont-match: "<red>ПАРОЛИ НЕ СОВПАДАЮТ!</red>"
+  title-passwords-dont-match-sub: "<gray>Оба пароля должны совпадать</gray>"
+  title-hurry: "<gold>ВНИМАНИЕ!</gold>"
+  title-hurry-sub: "<yellow>Войдите за {seconds} секунд!</yellow>"

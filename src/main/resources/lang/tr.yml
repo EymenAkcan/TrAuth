@@ -1,0 +1,78 @@
+lang-version: 4
+language-name: Türkçe
+
+commands:
+  register: kayit
+  login: giris
+  admin: yetkili
+
+admin-commands:
+  unregister: kayitsil
+  forcelogin: zorlagiris
+  changepassword: sifredegistir
+  reload: yenile
+
+messages:
+  register-prompt: "<yellow>Önce kayıt olmalısın: <white>/{command} [şifre] [şifre]</white></yellow>"
+  login-prompt: "<yellow>Önce giriş yapmalısın: <white>/{command} [şifre]</white></yellow>"
+  prompt-blocked: "<yellow>Hareket etmeden önce <white>/{command}</white> yapmalısın!</yellow>"
+  timeout-warning: "<red>{seconds} saniye içinde giriş yapmazsan atılacaksın!</red>"
+  already-registered: "<red>Zaten kayıtlısın!</red>"
+  not-registered: "<red>Henüz kayıtlı değilsin!</red>"
+  already-logged-in: "<red>Zaten giriş yapmışsın!</red>"
+  not-logged-in: "<red>Önce giriş yapmalısın!</red>"
+  register-success: "<green>Başarıyla kayıt oldun! Hoş geldin!</green>"
+  login-success: "<green>Giriş başarılı!</green>"
+  session-restored: "<green>Tekrar hoş geldin, otomatik giriş yapıldı!</green>"
+  wrong-password: "<red>Yanlış şifre! <white>{attempts}</white> deneme hakkın kaldı.</red>"
+  passwords-dont-match: "<red>Şifreler eşleşmiyor!</red>"
+  password-too-short: "<red>Şifre en az {min} karakter olmalı!</red>"
+  password-too-long: "<red>Şifre en fazla {max} karakter olabilir!</red>"
+  password-weak: "<red>Bu şifre tahmin edilmesi çok kolay!</red>"
+  password-same-as-username: "<red>Şifren kullanıcı adın olamaz!</red>"
+  password-no-spaces: "<red>Şifre boşluk içeremez!</red>"
+  locked-out: "<red>Çok fazla deneme! {minutes} dakika sonra tekrar dene.</red>"
+  usage-register: "<red>Kullanım: /{command} [şifre] [şifre]</red>"
+  usage-login: "<red>Kullanım: /{command} [şifre]</red>"
+  no-permission: "<red>Bu komut için yetkin yok!</red>"
+  player-not-found: "<red>{player} oyuncusu bulunamadı!</red>"
+  admin-unregistered: "<green>{player} oyuncusunun kaydı silindi!</green>"
+  admin-forced-login: "<green>{player} zorla giriş yaptırıldı!</green>"
+  admin-password-changed: "<green>{player} oyuncusunun şifresi değiştirildi!</green>"
+  admin-usage: "<red>Kullanım: /{command} <{unregister}|{forcelogin}|{changepassword}|{reload}> <oyuncu> [şifre]</red>"
+  kick-timeout: "<red>Zamanında giriş yapmadın!</red>"
+  kick-too-many-attempts: "<red>Çok fazla hatalı deneme, {minutes} dakika sonra tekrar dene!</red>"
+  kick-ip-limit: "<red>IP adresinden çok fazla hesap var!</red>"
+  premium-warning: "<gold>TrAuth: Sunucu online-mode. Premium sunucuda auth pluginine gerek yok!</gold>"
+  command-conflict: "<gold>TrAuth: Başka bir auth plugin'i bulundu, komutlar çakışabilir!</gold>"
+  lang-missing: "<gold>TrAuth: '{lang}' dil dosyası bulunamadı, en kullanılıyor!</gold>"
+  restart-required: "<gold>TrAuth: Dil değişikliği için sunucuyu yeniden başlat!</gold>"
+  players-only: "<red>Bu komut sadece oyuncular tarafından kullanılabilir!</red>"
+  kick-anti-bot: "<red>IP adresinden çok fazla bağlantı var, biraz sonra tekrar dene!</red>"
+  captcha-prompt: "<yellow>Cevabı sohbete yaz: <white>{question} = ?</white></yellow>"
+  captcha-wrong: "<red>Yanlış cevap! <white>{attempts}</white> hakkın kaldı.</red>"
+  captcha-success: "<green>Captcha çözüldü!</green>"
+  kick-captcha: "<red>Çok fazla yanlış captcha cevabı!</red>"
+  actionbar-timeout: "<yellow>Girişe {seconds} sn</yellow>"
+  reload-success: "<green>Ayarlar yeniden yüklendi!</green>"
+  title-captcha: "<gold>DOĞRULAMA</gold>"
+  title-captcha-sub: "<yellow>{question} = ?</yellow>"
+
+  title-register: "<gold>KAYIT OL</gold>"
+  title-register-sub: "<yellow>/{command} [şifre] [şifre]</yellow>"
+  title-login: "<gold>GİRİŞ YAP</gold>"
+  title-login-sub: "<yellow>/{command} [şifre]</yellow>"
+  title-registered: "<green>KAYIT OLDUNUZ!</green>"
+  title-registered-sub: "<gray>Hoş geldin, iyi oyunlar!</gray>"
+  title-logged-in: "<green>GİRİŞ YAPTINIZ!</green>"
+  title-logged-in-sub: "<gray>İyi oyunlar!</gray>"
+  title-wrong-password: "<red>HATALI ŞİFRE!</red>"
+  title-wrong-password-sub: "<gray>{attempts} deneme hakkın kaldı</gray>"
+  title-locked: "<dark_red>KİLİTLENDİ!</dark_red>"
+  title-locked-sub: "<gray>{minutes} dakika sonra dene</gray>"
+  title-weak-password: "<red>ZAYIF ŞİFRE!</red>"
+  title-weak-password-sub: "<gray>Daha güçlü bir şifre seç</gray>"
+  title-passwords-dont-match: "<red>ŞİFRELER EŞLEŞMİYOR!</red>"
+  title-passwords-dont-match-sub: "<gray>İki şifre aynı olmalı</gray>"
+  title-hurry: "<gold>DİKKAT!</gold>"
+  title-hurry-sub: "<yellow>{seconds} saniye içinde giriş yap!</yellow>"

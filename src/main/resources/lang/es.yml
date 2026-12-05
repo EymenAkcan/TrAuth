@@ -1,0 +1,78 @@
+lang-version: 4
+language-name: Español
+
+commands:
+  register: registro
+  login: entrar
+  admin: autadmin
+
+admin-commands:
+  unregister: desregistrar
+  forcelogin: forzarentrada
+  changepassword: cambiarpassword
+  reload: recargar
+
+messages:
+  register-prompt: "<yellow>Debes registrarte: <white>/{command} [contraseña] [contraseña]</white></yellow>"
+  login-prompt: "<yellow>Debes iniciar sesión: <white>/{command} [contraseña]</white></yellow>"
+  prompt-blocked: "<yellow>¡Debes <white>/{command}</white> antes de moverte!</yellow>"
+  timeout-warning: "<red>¡Inicia sesión en {seconds} segundos o serás expulsado!</red>"
+  already-registered: "<red>¡Ya estás registrado!</red>"
+  not-registered: "<red>¡Todavía no estás registrado!</red>"
+  already-logged-in: "<red>¡Ya has iniciado sesión!</red>"
+  not-logged-in: "<red>¡Primero inicia sesión!</red>"
+  register-success: "<green>¡Registro exitoso! ¡Bienvenido!</green>"
+  login-success: "<green>¡Sesión iniciada!</green>"
+  session-restored: "<green>¡Bienvenido de nuevo, sesión iniciada automáticamente!</green>"
+  wrong-password: "<red>¡Contraseña incorrecta! Intentos restantes: <white>{attempts}</white>.</red>"
+  passwords-dont-match: "<red>¡Las contraseñas no coinciden!</red>"
+  password-too-short: "<red>¡La contraseña debe tener al menos {min} caracteres!</red>"
+  password-too-long: "<red>¡La contraseña debe tener como máximo {max} caracteres!</red>"
+  password-weak: "<red>¡Esa contraseña es demasiado fácil de adivinar!</red>"
+  password-same-as-username: "<red>¡La contraseña no puede ser tu nombre de usuario!</red>"
+  password-no-spaces: "<red>¡La contraseña no puede contener espacios!</red>"
+  locked-out: "<red>¡Demasiados intentos! Inténtalo de nuevo en {minutes} minutos.</red>"
+  usage-register: "<red>Uso: /{command} [contraseña] [contraseña]</red>"
+  usage-login: "<red>Uso: /{command} [contraseña]</red>"
+  no-permission: "<red>¡No tienes permiso!</red>"
+  player-not-found: "<red>¡Jugador {player} no encontrado!</red>"
+  admin-unregistered: "<green>¡{player} ha sido desregistrado!</green>"
+  admin-forced-login: "<green>¡{player} ha sido forzado a iniciar sesión!</green>"
+  admin-password-changed: "<green>¡Contraseña cambiada para {player}!</green>"
+  admin-usage: "<red>Uso: /{command} <{unregister}|{forcelogin}|{changepassword}|{reload}> <jugador> [contraseña]</red>"
+  kick-timeout: "<red>¡No iniciaste sesión a tiempo!</red>"
+  kick-too-many-attempts: "<red>¡Demasiados intentos fallidos, inténtalo en {minutes} minutos!</red>"
+  kick-ip-limit: "<red>¡Demasiadas cuentas desde tu IP!</red>"
+  premium-warning: "<gold>TrAuth: Este servidor está en online-mode. ¡La autenticación no es necesaria en servidores premium!</gold>"
+  command-conflict: "<gold>TrAuth: ¡Otro plugin de autenticación detectado, los comandos pueden entrar en conflicto!</gold>"
+  lang-missing: "<gold>TrAuth: ¡Archivo de idioma '{lang}' no encontrado, usando en!</gold>"
+  restart-required: "<gold>TrAuth: ¡Reinicia el servidor para aplicar el cambio de idioma!</gold>"
+  players-only: "<red>¡Este comando solo puede usarse por jugadores!</red>"
+  kick-anti-bot: "<red>¡Demasiadas conexiones desde tu IP, inténtalo más tarde!</red>"
+  captcha-prompt: "<yellow>Escribe la respuesta en el chat: <white>{question} = ?</white></yellow>"
+  captcha-wrong: "<red>¡Respuesta incorrecta! Intentos restantes: <white>{attempts}</white>.</red>"
+  captcha-success: "<green>¡Captcha resuelto!</green>"
+  kick-captcha: "<red>¡Demasiados intentos de captcha fallidos!</red>"
+  actionbar-timeout: "<yellow>{seconds}s para entrar</yellow>"
+  reload-success: "<green>¡Configuración recargada!</green>"
+  title-captcha: "<gold>CAPTCHA</gold>"
+  title-captcha-sub: "<yellow>{question} = ?</yellow>"
+
+  title-register: "<gold>REGISTRO</gold>"
+  title-register-sub: "<yellow>/{command} [contraseña] [contraseña]</yellow>"
+  title-login: "<gold>ENTRAR</gold>"
+  title-login-sub: "<yellow>/{command} [contraseña]</yellow>"
+  title-registered: "<green>¡REGISTRADO!</green>"
+  title-registered-sub: "<gray>¡Bienvenido, diviértete!</gray>"
+  title-logged-in: "<green>¡SESIÓN INICIADA!</green>"
+  title-logged-in-sub: "<gray>¡Diviértete!</gray>"
+  title-wrong-password: "<red>¡CONTRASEÑA INCORRECTA!</red>"
+  title-wrong-password-sub: "<gray>Intentos restantes: {attempts}</gray>"
+  title-locked: "<dark_red>¡BLOQUEADO!</dark_red>"
+  title-locked-sub: "<gray>Inténtalo en {minutes} minutos</gray>"
+  title-weak-password: "<red>¡CONTRASEÑA DÉBIL!</red>"
+  title-weak-password-sub: "<gray>Elige una contraseña más segura</gray>"
+  title-passwords-dont-match: "<red>¡NO COINCIDEN!</red>"
+  title-passwords-dont-match-sub: "<gray>Ambas contraseñas deben ser iguales</gray>"
+  title-hurry: "<gold>¡ATENCIÓN!</gold>"
+  title-hurry-sub: "<yellow>¡Inicia sesión en {seconds} segundos!</yellow>"

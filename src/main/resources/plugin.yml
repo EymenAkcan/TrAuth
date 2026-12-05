@@ -1,0 +1,25 @@
+name: TrAuth
+version: '${project.version}'
+main: com.eymen.trauth.TrAuthPlugin
+api-version: '26.3'
+author: Eymen
+description: Authentication plugin for cracked servers with per-language commands
+
+# Commands are registered dynamically at runtime (only the configured language's commands exist).
+
+libraries:
+  - org.bouncycastle:bcprov-jdk18on:1.78.1
+
+permissions:
+  trauth.admin:
+    description: Access to TrAuth admin commands
+    default: op
+  trauth.bypass-ip-limit:
+    description: Bypass the max accounts per IP limit
+    default: op
+  trauth.bypass-captcha:
+    description: Bypass the math captcha
+    default: false
+  trauth.bypass-anti-bot:
+    description: Bypass the join rate limit
+    default: op

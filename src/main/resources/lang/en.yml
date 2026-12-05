@@ -1,0 +1,83 @@
+lang-version: 4
+language-name: English
+
+# Command names for this language. Only these are registered at runtime.
+# Non-ASCII names are not reliable in Minecraft - if a name is not ASCII,
+# the English name is used instead (a warning is printed to the console).
+commands:
+  register: register
+  login: login
+  admin: authadmin
+
+# Subcommands of the admin command
+admin-commands:
+  unregister: unregister
+  forcelogin: forcelogin
+  changepassword: changepassword
+  reload: reload
+
+messages:
+  register-prompt: "<yellow>You must register first: <white>/{command} [password] [password]</white></yellow>"
+  login-prompt: "<yellow>You must login first: <white>/{command} [password]</white></yellow>"
+  prompt-blocked: "<yellow>You must <white>/{command}</white> before you can move!</yellow>"
+  timeout-warning: "<red>Login within {seconds} seconds or you will be kicked!</red>"
+  already-registered: "<red>You are already registered!</red>"
+  not-registered: "<red>You are not registered yet!</red>"
+  already-logged-in: "<red>You are already logged in!</red>"
+  not-logged-in: "<red>You must login first!</red>"
+  register-success: "<green>Registered successfully! Welcome!</green>"
+  login-success: "<green>Login successful!</green>"
+  session-restored: "<green>Welcome back, you were automatically logged in!</green>"
+  wrong-password: "<red>Wrong password! <white>{attempts}</white> attempts left.</red>"
+  passwords-dont-match: "<red>Passwords do not match!</red>"
+  password-too-short: "<red>Password must be at least {min} characters!</red>"
+  password-too-long: "<red>Password must be at most {max} characters!</red>"
+  password-weak: "<red>That password is too easy to guess!</red>"
+  password-same-as-username: "<red>Password cannot be your username!</red>"
+  password-no-spaces: "<red>Password cannot contain spaces!</red>"
+  locked-out: "<red>Too many attempts! Try again in {minutes} minutes.</red>"
+  usage-register: "<red>Usage: /{command} [password] [password]</red>"
+  usage-login: "<red>Usage: /{command} [password]</red>"
+  no-permission: "<red>You don't have permission!</red>"
+  player-not-found: "<red>Player {player} not found!</red>"
+  admin-unregistered: "<green>{player} has been unregistered!</green>"
+  admin-forced-login: "<green>{player} has been force-logged in!</green>"
+  admin-password-changed: "<green>Password changed for {player}!</green>"
+  admin-usage: "<red>Usage: /{command} <{unregister}|{forcelogin}|{changepassword}|{reload}> <player> [password]</red>"
+  kick-timeout: "<red>You didn't login in time!</red>"
+  kick-too-many-attempts: "<red>Too many wrong attempts, try again in {minutes} minutes!</red>"
+  kick-ip-limit: "<red>Too many accounts from your IP address!</red>"
+  premium-warning: "<gold>TrAuth: This server is in online-mode. Auth is not needed on premium servers!</gold>"
+  command-conflict: "<gold>TrAuth: Another auth plugin detected, commands may conflict!</gold>"
+  lang-missing: "<gold>TrAuth: Language file '{lang}' not found, falling back to en!</gold>"
+  restart-required: "<gold>TrAuth: Restart the server for language changes to take effect!</gold>"
+  players-only: "<red>This command can only be used by players!</red>"
+  kick-anti-bot: "<red>Too many connections from your IP, try again later!</red>"
+  captcha-prompt: "<yellow>Type the answer in chat: <white>{question} = ?</white></yellow>"
+  captcha-wrong: "<red>Wrong answer! <white>{attempts}</white> attempts left.</red>"
+  captcha-success: "<green>Captcha solved!</green>"
+  kick-captcha: "<red>Too many wrong captcha answers!</red>"
+  actionbar-timeout: "<yellow>{seconds}s to login</yellow>"
+  reload-success: "<green>Configuration reloaded!</green>"
+  title-captcha: "<gold>CAPTCHA</gold>"
+  title-captcha-sub: "<yellow>{question} = ?</yellow>"
+
+  # Big on-screen titles
+  title-register: "<gold>REGISTER</gold>"
+  title-register-sub: "<yellow>/{command} [password] [password]</yellow>"
+  title-login: "<gold>LOGIN</gold>"
+  title-login-sub: "<yellow>/{command} [password]</yellow>"
+  title-registered: "<green>REGISTERED!</green>"
+  title-registered-sub: "<gray>Welcome, have fun!</gray>"
+  title-logged-in: "<green>LOGGED IN!</green>"
+  title-logged-in-sub: "<gray>Have fun!</gray>"
+  title-wrong-password: "<red>WRONG PASSWORD!</red>"
+  title-wrong-password-sub: "<gray>{attempts} attempts left</gray>"
+  title-locked: "<dark_red>LOCKED!</dark_red>"
+  title-locked-sub: "<gray>Try again in {minutes} minutes</gray>"
+  title-weak-password: "<red>WEAK PASSWORD!</red>"
+  title-weak-password-sub: "<gray>Choose a stronger password</gray>"
+  title-passwords-dont-match: "<red>PASSWORDS DON'T MATCH!</red>"
+  title-passwords-dont-match-sub: "<gray>Both passwords must be the same</gray>"
+  title-hurry: "<gold>HURRY!</gold>"
+  title-hurry-sub: "<yellow>{seconds} seconds to login!</yellow>"

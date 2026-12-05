@@ -1,0 +1,74 @@
+# ============================================================
+#  TrAuth - Authentication plugin for cracked servers
+# ============================================================
+
+# Language of messages AND command names.
+# Available: en, tr, ru, es (add more files to lang/ to extend)
+# NOTE: changing the language requires a server restart.
+language: en
+
+# Print detailed debug lines to the console (auth flow diagnostics)
+debug: false
+
+# Seconds a player has to login/register before being kicked
+timeout-seconds: 60
+
+# Wrong password attempts before kick + temporary lockout
+max-login-attempts: 3
+lockout-seconds: 300
+
+password:
+  min-length: 6
+  max-length: 64
+
+session:
+  # Automatically log in players who reconnect from the same IP within the timeout.
+  # WARNING: players behind the same NAT/Wi-Fi share an IP and cannot be told apart.
+  # Keep disabled unless you understand the risk.
+  enabled: false
+  timeout-minutes: 30
+  require-same-ip: true
+
+# Maximum accounts that can join from one IP (0 = unlimited)
+# Players with the permission trauth.bypass-ip-limit are exempt.
+max-accounts-per-ip: 1
+
+# Anti-bot: kick connections that exceed this rate from one IP (0 = disabled)
+anti-bot:
+  max-joins-per-ip: 3
+  window-seconds: 10
+
+# Simple math captcha before register/login
+captcha:
+  enabled: true
+  # Wrong answers before being kicked
+  max-attempts: 3
+
+prompt:
+  # Seconds between repeated "you must login/register" reminders while a
+  # player tries to move. 0 = never repeat.
+  repeat-seconds: 5
+
+sounds:
+  # Play sound effects for login/register events
+  enabled: true
+
+bstats:
+  # Anonymous usage statistics - get a free plugin ID at https://bstats.org
+  # 0 disables it
+  plugin-id: 35900
+
+titles:
+  # Show the big on-screen title in addition to chat messages
+  enabled: true
+
+premium:
+  # Online-mode servers don't need this plugin. Show a warning to admins,
+  # or disable the plugin completely.
+  disable-on-premium: false
+
+restrictions:
+  # Blindness while not logged in
+  blind: true
+  # Hide unauthenticated players from everyone (and everyone from them)
+  hide-players: true
