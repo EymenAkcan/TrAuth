@@ -459,11 +459,23 @@ public class AuthManager {
         plugin.getAuthRoom().returnToGame(player);
         plugin.getStorage().clearPending(id);
         // Announce the join only now - the player is really in the game.
-        var joinMessage = lang().msg("join-message", "player", player.getName());
+        announceJoin(player);
+    }
+
+    public void announceJoin(Player player) {
+        broadcast(lang().msg("join-message", "player", player.getName()));
+    }
+
+    public void announceQuit(Player player) {
+        broadcast(lang().msg("quit-message", "player", player.getName()));
+    }
+
+    /** Same plain output for players and console - avoids the "System chat:" log prefix. */
+    private void broadcast(Component message) {
         for (Player online : Bukkit.getOnlinePlayers()) {
-            online.sendMessage(joinMessage);
+            online.sendMessage(message);
         }
-        Bukkit.getConsoleSender().sendMessage(joinMessage);
+        Bukkit.getConsoleSender().sendMessage(message);
     }
 
     private String validatePassword(Player player, String password, String confirm) {

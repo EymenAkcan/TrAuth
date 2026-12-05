@@ -21,14 +21,12 @@ public class JoinQuitListener implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         plugin.getAuthManager().handleJoin(player);
+        // Always replaced by our own plain broadcast (no "System chat:" prefix).
+        event.joinMessage(null);
 
-        if (!player.isOnline() || plugin.getAuthManager().isPending(player)) {
-            // Kicked during auth, or still authenticating: the [+] message is
-            // sent from AuthManager.authenticate() after a successful login,
-            // never from inside the auth void world.
-            event.joinMessage(null);
-        } else {
-            event.joinMessage(plugin.getLangManager().msg("join-message", "player", player.getName()));
+        if (player.isOnline() && !plugin.getAuthManager().isPending(player)) {
+            // Already authenticated (session auto-login or no auth pending).
+            plugin.getAuthManager().announceJoin(player);
         }
 
         if (Bukkit.getOnlineMode() && player.hasPermission("trauth.admin")) {
@@ -38,12 +36,12 @@ public class JoinQuitListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
-        if (plugin.getAuthManager().isPending(event.getPlayer())) {
-            // Never authenticated - they were never really "in".
-            event.quitMessage(null);
-        } else {
-            event.quitMessage(plugin.getLangManager().msg("quit-message", "player", event.getPlayer().getName()));
+        Player player = event.getPlayer();
+        event.quitMessage(null);
+        if (!plugin.getAuthManager().isPending(player)) {
+            // Never announce players who were still authenticating.
+            plugin.getAuthManager().announceQuit(player);
         }
-        plugin.getAuthManager().handleQuit(event.getPlayer());
+        plugin.getAuthManager().handleQuit(player);
     }
 }
