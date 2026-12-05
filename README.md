@@ -33,7 +33,7 @@ The shaded jar is written to `target/TrAuth-1.0.0.jar`.
 |---|---|---|
 | `en` | `/register`, `/login` | `/authadmin unregister\|forcelogin\|changepassword\|reload` |
 | `tr` | `/kayit`, `/giris` | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` |
-| `ru` | `/register`, `/login` (Russian messages) | `/authadmin ...` |
+| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/authadmin ...` |
 | `es` | `/registro`, `/entrar` | `/autadmin desregistrar\|forzarentrada\|cambiarpassword\|recargar` |
 
 Only the configured language's commands exist at runtime - there are no aliases.

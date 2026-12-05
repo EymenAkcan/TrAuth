@@ -34,7 +34,7 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 |---|---|---|
 | `en` | `/register`, `/login` | `/authadmin unregister\|forcelogin\|changepassword\|reload` |
 | `tr` | `/kayit`, `/giris` | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` |
-| `ru` | `/register`, `/login` | `/authadmin ...` |
+| `ru` | `/регистрация`, `/вход` | `/authadmin ...` |
 | `es` | `/registro`, `/entrar` | `/autadmin ...` |
 
 ## Permissions
