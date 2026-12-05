@@ -48,10 +48,7 @@ public class LangManager {
             // captcha - attention ping
             Map.entry("title-captcha", new SoundPlay(org.bukkit.Sound.BLOCK_NOTE_BLOCK_PLING, 0.8f, 1.2f)),
             // hurry - bass + a second lower note 5 ticks later
-            Map.entry("title-hurry", new SoundPlay(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 1f)),
-            // movement reminder - soft click, not annoying every 5s
-            Map.entry("title-register", new SoundPlay(org.bukkit.Sound.UI_BUTTON_CLICK, 0.7f, 1.2f)),
-            Map.entry("title-login", new SoundPlay(org.bukkit.Sound.UI_BUTTON_CLICK, 0.7f, 1f)));
+            Map.entry("title-hurry", new SoundPlay(org.bukkit.Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 1f)));
 
     private final JavaPlugin plugin;
     private final YamlConfiguration lang;
