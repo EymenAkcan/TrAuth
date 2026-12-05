@@ -36,9 +36,6 @@ public class LangManager {
     private record SoundPlay(org.bukkit.Sound sound, float volume, float pitch) { }
 
     private static final Map<String, SoundPlay> TITLE_SOUNDS = Map.ofEntries(
-            // success - bright level-up chime
-            Map.entry("title-registered", new SoundPlay(org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f)),
-            Map.entry("title-logged-in", new SoundPlay(org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f)),
             // errors - villager "no", slightly different tones
             Map.entry("title-wrong-password", new SoundPlay(org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f)),
             Map.entry("title-weak-password", new SoundPlay(org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1.4f)),
