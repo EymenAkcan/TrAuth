@@ -1,5 +1,9 @@
-lang-version: 4
+lang-version: 5
 language-name: English
+
+# Chat format when a player joins / quits
+join-message: "<green>[+]</green> <white>{player}</white>"
+quit-message: "<red>[-]</red> <white>{player}</white>"
 
 # Command names for this language. Only these are registered at runtime.
 # Non-ASCII names are not reliable in Minecraft - if a name is not ASCII,

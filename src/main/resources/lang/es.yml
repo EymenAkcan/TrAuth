@@ -1,5 +1,9 @@
-lang-version: 4
+lang-version: 5
 language-name: Español
+
+# Formato de chat al entrar / salir un jugador
+join-message: "<green>[+]</green> <white>{player}</white>"
+quit-message: "<red>[-]</red> <white>{player}</white>"
 
 commands:
   register: registro

@@ -1,5 +1,9 @@
-lang-version: 4
+lang-version: 5
 language-name: Türkçe
+
+# Oyuncu girince / çıkınca chat formatı
+join-message: "<green>[+]</green> <white>{player}</white>"
+quit-message: "<red>[-]</red> <white>{player}</white>"
 
 commands:
   register: kayit

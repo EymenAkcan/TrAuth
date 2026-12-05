@@ -1,5 +1,9 @@
-lang-version: 4
+lang-version: 5
 language-name: Русский
+
+# Формат чата при входе / выходе игрока
+join-message: "<green>[+]</green> <white>{player}</white>"
+quit-message: "<red>[-]</red> <white>{player}</white>"
 
 # Кириллические команды ненадёжны в Minecraft, поэтому для ru используются
 # английские имена команд, а сообщения - русские.

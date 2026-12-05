@@ -22,8 +22,11 @@ public class JoinQuitListener implements Listener {
         Player player = event.getPlayer();
         plugin.getAuthManager().handleJoin(player);
 
-        if (!player.isOnline() || plugin.getAuthManager().isPending(player)) {
+        if (!player.isOnline()) {
+            // Kicked during auth (IP limit / anti-bot) - don't announce a join.
             event.joinMessage(null);
+        } else {
+            event.joinMessage(plugin.getLangManager().msg("join-message", "player", player.getName()));
         }
 
         if (Bukkit.getOnlineMode() && player.hasPermission("trauth.admin")) {
@@ -33,9 +36,7 @@ public class JoinQuitListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
-        if (plugin.getAuthManager().isPending(event.getPlayer())) {
-            event.quitMessage(null);
-        }
+        event.quitMessage(plugin.getLangManager().msg("quit-message", "player", event.getPlayer().getName()));
         plugin.getAuthManager().handleQuit(event.getPlayer());
     }
 }
