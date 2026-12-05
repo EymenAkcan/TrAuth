@@ -1,4 +1,4 @@
-lang-version: 7
+lang-version: 8
 language-name: English
 
 # Command names for this language. Only these are registered at runtime.
@@ -17,9 +17,9 @@ admin-commands:
   reload: reload
 
 messages:
-  register-prompt: "<yellow>You must register first: <white>/{command} [password] [password]</white></yellow>"
-  login-prompt: "<yellow>You must login first: <white>/{command} [password]</white></yellow>"
-  prompt-blocked: "<yellow>You must <white>/{command}</white> before you can move!</yellow>"
+  register-prompt: "<yellow>You must register first: <white>/{command} [password] [password]</white>{second}</yellow>"
+  login-prompt: "<yellow>You must login first: <white>/{command} [password]</white>{second}</yellow>"
+  prompt-blocked: "<yellow>You must <white>/{command}</white> before you can move!{second}</yellow>"
   join-message: "<green>[+]</green> <white>{player}</white>"
   quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>Login within {seconds} seconds or you will be kicked!</red>"

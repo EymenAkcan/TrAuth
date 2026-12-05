@@ -81,7 +81,8 @@ public class AuthManager {
     public void sendPrompt(Player player) {
         boolean registered = plugin.getStorage().getUser(player.getUniqueId()) != null;
         String command = lang().command(registered ? "login" : "register");
-        player.sendMessage(lang().msg(registered ? "login-prompt" : "register-prompt", "command", command));
+        player.sendMessage(lang().msg(registered ? "login-prompt" : "register-prompt",
+                "command", command, "second", secondCommand(command, registered)));
         showPromptTitle(player, registered, command);
     }
 
@@ -96,7 +97,8 @@ public class AuthManager {
         }
         boolean registered = plugin.getStorage().getUser(player.getUniqueId()) != null;
         String command = lang().command(registered ? "login" : "register");
-        player.sendMessage(lang().msg("prompt-blocked", "command", command));
+        player.sendMessage(lang().msg("prompt-blocked",
+                "command", command, "second", secondCommand(command, registered)));
         showPromptTitle(player, registered, command);
     }
 
@@ -120,15 +122,20 @@ public class AuthManager {
     }
 
     private void showPromptTitle(Player player, boolean registered, String command) {
-        String english = registered ? "login" : "register";
-        String second = command.equalsIgnoreCase(english)
-                ? ""
-                : " <dark_gray>|</dark_gray> <yellow>/" + english + "</yellow>";
+        String second = secondCommand(command, registered);
         if (registered) {
             lang().showTitle(player, "title-login", "title-login-sub", "command", command, "second", second);
         } else {
             lang().showTitle(player, "title-register", "title-register-sub", "command", command, "second", second);
         }
+    }
+
+    /** English command hint, shown as a second option for non-English languages. */
+    private String secondCommand(String command, boolean registered) {
+        String english = registered ? "login" : "register";
+        return command.equalsIgnoreCase(english)
+                ? ""
+                : " <dark_gray>|</dark_gray> <yellow>/" + english + "</yellow>";
     }
 
     // ------------------------------------------------------------------

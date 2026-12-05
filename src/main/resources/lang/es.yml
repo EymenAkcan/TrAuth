@@ -1,4 +1,4 @@
-lang-version: 7
+lang-version: 8
 language-name: Español
 
 commands:
@@ -13,9 +13,9 @@ admin-commands:
   reload: recargar
 
 messages:
-  register-prompt: "<yellow>Debes registrarte: <white>/{command} [contraseña] [contraseña]</white></yellow>"
-  login-prompt: "<yellow>Debes iniciar sesión: <white>/{command} [contraseña]</white></yellow>"
-  prompt-blocked: "<yellow>¡Debes <white>/{command}</white> antes de moverte!</yellow>"
+  register-prompt: "<yellow>Debes registrarte: <white>/{command} [contraseña] [contraseña]</white>{second}</yellow>"
+  login-prompt: "<yellow>Debes iniciar sesión: <white>/{command} [contraseña]</white>{second}</yellow>"
+  prompt-blocked: "<yellow>¡Debes <white>/{command}</white> antes de moverte!{second}</yellow>"
   join-message: "<green>[+]</green> <white>{player}</white>"
   quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>¡Inicia sesión en {seconds} segundos o serás expulsado!</red>"

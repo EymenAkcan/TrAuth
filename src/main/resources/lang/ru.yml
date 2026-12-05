@@ -1,4 +1,4 @@
-lang-version: 7
+lang-version: 8
 language-name: Русский
 
 commands:
@@ -13,9 +13,9 @@ admin-commands:
   reload: reload
 
 messages:
-  register-prompt: "<yellow>Сначала зарегистрируйтесь: <white>/{command} [пароль] [пароль]</white></yellow>"
-  login-prompt: "<yellow>Сначала войдите: <white>/{command} [пароль]</white></yellow>"
-  prompt-blocked: "<yellow>Сначала выполните <white>/{command}</white>, чтобы двигаться!</yellow>"
+  register-prompt: "<yellow>Сначала зарегистрируйтесь: <white>/{command} [пароль] [пароль]</white>{second}</yellow>"
+  login-prompt: "<yellow>Сначала войдите: <white>/{command} [пароль]</white>{second}</yellow>"
+  prompt-blocked: "<yellow>Сначала выполните <white>/{command}</white>, чтобы двигаться!{second}</yellow>"
   join-message: "<green>[+]</green> <white>{player}</white>"
   quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>Войдите в течение {seconds} секунд, иначе вы будете кикнуты!</red>"

@@ -1,4 +1,4 @@
-lang-version: 7
+lang-version: 8
 language-name: Türkçe
 
 commands:
@@ -13,9 +13,9 @@ admin-commands:
   reload: yenile
 
 messages:
-  register-prompt: "<yellow>Önce kayıt olmalısın: <white>/{command} [şifre] [şifre]</white></yellow>"
-  login-prompt: "<yellow>Önce giriş yapmalısın: <white>/{command} [şifre]</white></yellow>"
-  prompt-blocked: "<yellow>Hareket etmeden önce <white>/{command}</white> yapmalısın!</yellow>"
+  register-prompt: "<yellow>Önce kayıt olmalısın: <white>/{command} [şifre] [şifre]</white>{second}</yellow>"
+  login-prompt: "<yellow>Önce giriş yapmalısın: <white>/{command} [şifre]</white>{second}</yellow>"
+  prompt-blocked: "<yellow>Hareket etmeden önce <white>/{command}</white> yapmalısın!{second}</yellow>"
   join-message: "<green>[+]</green> <white>{player}</white>"
   quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>{seconds} saniye içinde giriş yapmazsan atılacaksın!</red>"
