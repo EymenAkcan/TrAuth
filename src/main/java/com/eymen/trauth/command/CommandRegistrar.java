@@ -5,6 +5,7 @@ import com.eymen.trauth.config.LangManager;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -86,46 +87,61 @@ public class CommandRegistrar {
                                         return 1;
                                     }));
 
-            commands.register(admin.build(), "TrAuth admin command");
+            registerSafe(commands, admin.build(), "TrAuth admin command");
         });
     }
 
     private void registerRegisterCommand(Commands commands, String name) {
         LangManager lang = plugin.getLangManager();
-        commands.register(LiteralArgumentBuilder.<CommandSourceStack>literal(name)
-                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.word())
-                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("confirm", StringArgumentType.word())
-                                .executes(ctx -> {
-                                    CommandSender sender = ctx.getSource().getSender();
-                                    if (sender instanceof Player player) {
-                                        plugin.getAuthManager().register(player,
-                                                StringArgumentType.getString(ctx, "password"),
-                                                StringArgumentType.getString(ctx, "confirm"));
-                                    } else {
-                                        sender.sendMessage(lang.msg("players-only"));
-                                    }
-                                    return 1;
-                                })))
-                .build(),
+        registerSafe(commands,
+                LiteralArgumentBuilder.<CommandSourceStack>literal(name)
+                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.word())
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("confirm", StringArgumentType.word())
+                                        .executes(ctx -> {
+                                            CommandSender sender = ctx.getSource().getSender();
+                                            if (sender instanceof Player player) {
+                                                plugin.getAuthManager().register(player,
+                                                        StringArgumentType.getString(ctx, "password"),
+                                                        StringArgumentType.getString(ctx, "confirm"));
+                                            } else {
+                                                sender.sendMessage(lang.msg("players-only"));
+                                            }
+                                            return 1;
+                                        })))
+                        .build(),
                 "Register a new account");
     }
 
     private void registerLoginCommand(Commands commands, String name) {
         LangManager lang = plugin.getLangManager();
-        commands.register(LiteralArgumentBuilder.<CommandSourceStack>literal(name)
-                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.greedyString())
-                        .executes(ctx -> {
-                            CommandSender sender = ctx.getSource().getSender();
-                            if (sender instanceof Player player) {
-                                plugin.getAuthManager().login(player,
-                                        StringArgumentType.getString(ctx, "password"));
-                            } else {
-                                sender.sendMessage(lang.msg("players-only"));
-                            }
-                            return 1;
-                        }))
-                .build(),
+        registerSafe(commands,
+                LiteralArgumentBuilder.<CommandSourceStack>literal(name)
+                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.greedyString())
+                                .executes(ctx -> {
+                                    CommandSender sender = ctx.getSource().getSender();
+                                    if (sender instanceof Player player) {
+                                        plugin.getAuthManager().login(player,
+                                                StringArgumentType.getString(ctx, "password"));
+                                    } else {
+                                        sender.sendMessage(lang.msg("players-only"));
+                                    }
+                                    return 1;
+                                }))
+                        .build(),
                 "Login to your account");
+    }
+
+    /**
+     * One broken command name (e.g. an unsupported non-ASCII literal) must not
+     * break the registration of the others.
+     */
+    private void registerSafe(Commands commands, LiteralCommandNode<CommandSourceStack> node, String description) {
+        try {
+            commands.register(node, description);
+        } catch (Exception e) {
+            plugin.getLogger().warning("Could not register command '/" + node.getLiteral()
+                    + "': " + e.getMessage() + " - the English command still works.");
+        }
     }
 
     private int sendAdminUsage(CommandSender sender) {

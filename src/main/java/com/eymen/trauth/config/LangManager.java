@@ -194,19 +194,24 @@ public class LangManager {
     }
 
     /**
-     * Minecraft command names are effectively ASCII. If a language defines a
-     * non-ASCII name (e.g. Cyrillic), fall back to the English name so the
-     * command is actually typeable.
+     * Minecraft command names must be ASCII to be typeable everywhere.
+     * Non-ASCII names (e.g. Cyrillic) are allowed but a warning is printed -
+     * the English name is always registered as a second option anyway.
      */
     private String safeCommand(String configured, String fallback, String key) {
-        if (configured != null && configured.matches(ASCII_COMMAND)) {
-            return configured;
+        if (configured == null || configured.isBlank() || configured.contains(" ")) {
+            if (warnedCommands.add(key)) {
+                plugin.getLogger().warning("Command name for '" + key
+                        + "' is missing, using English '" + fallback + "'.");
+            }
+            return fallback;
         }
-        if (warnedCommands.add(key)) {
-            plugin.getLogger().warning("Command name for '" + key
-                    + "' is missing or not ASCII, using English '" + fallback + "' instead.");
+        if (!configured.matches(ASCII_COMMAND) && warnedCommands.add(key)) {
+            plugin.getLogger().warning("Command name '" + configured + "' for '" + key
+                    + "' contains non-ASCII characters - it may not be typeable on every client. '"
+                    + fallback + "' is registered as a second option.");
         }
-        return fallback;
+        return configured;
     }
 
     public void showTitle(Player player, String titleKey, String subtitleKey, String... placeholders) {

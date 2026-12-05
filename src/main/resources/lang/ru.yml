@@ -1,11 +1,9 @@
 lang-version: 6
 language-name: Русский
 
-# Кириллические команды ненадёжны в Minecraft, поэтому для ru используются
-# английские имена команд, а сообщения - русские.
 commands:
-  register: register
-  login: login
+  register: регистрация
+  login: вход
   admin: authadmin
 
 admin-commands:
