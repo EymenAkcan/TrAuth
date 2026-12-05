@@ -1,4 +1,4 @@
-lang-version: 6
+lang-version: 7
 language-name: Türkçe
 
 commands:
@@ -61,9 +61,9 @@ messages:
   title-captcha-sub: "<yellow>{question} = ?</yellow>"
 
   title-register: "<gold>KAYIT OL</gold>"
-  title-register-sub: "<yellow>/{command} [şifre] [şifre]</yellow>"
+  title-register-sub: "<yellow>/{command} [şifre] [şifre]</yellow>{second}"
   title-login: "<gold>GİRİŞ YAP</gold>"
-  title-login-sub: "<yellow>/{command} [şifre]</yellow>"
+  title-login-sub: "<yellow>/{command} [şifre]</yellow>{second}"
   title-registered: "<green>KAYIT OLDUNUZ!</green>"
   title-registered-sub: "<gray>Hoş geldin, iyi oyunlar!</gray>"
   title-logged-in: "<green>GİRİŞ YAPTINIZ!</green>"

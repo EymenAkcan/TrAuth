@@ -120,10 +120,14 @@ public class AuthManager {
     }
 
     private void showPromptTitle(Player player, boolean registered, String command) {
+        String english = registered ? "login" : "register";
+        String second = command.equalsIgnoreCase(english)
+                ? ""
+                : " <dark_gray>|</dark_gray> <yellow>/" + english + "</yellow>";
         if (registered) {
-            lang().showTitle(player, "title-login", "title-login-sub", "command", command);
+            lang().showTitle(player, "title-login", "title-login-sub", "command", command, "second", second);
         } else {
-            lang().showTitle(player, "title-register", "title-register-sub", "command", command);
+            lang().showTitle(player, "title-register", "title-register-sub", "command", command, "second", second);
         }
     }
 

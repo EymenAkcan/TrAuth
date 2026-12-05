@@ -1,4 +1,4 @@
-lang-version: 6
+lang-version: 7
 language-name: English
 
 # Command names for this language. Only these are registered at runtime.
@@ -66,9 +66,9 @@ messages:
 
   # Big on-screen titles
   title-register: "<gold>REGISTER</gold>"
-  title-register-sub: "<yellow>/{command} [password] [password]</yellow>"
+  title-register-sub: "<yellow>/{command} [password] [password]</yellow>{second}"
   title-login: "<gold>LOGIN</gold>"
-  title-login-sub: "<yellow>/{command} [password]</yellow>"
+  title-login-sub: "<yellow>/{command} [password]</yellow>{second}"
   title-registered: "<green>REGISTERED!</green>"
   title-registered-sub: "<gray>Welcome, have fun!</gray>"
   title-logged-in: "<green>LOGGED IN!</green>"

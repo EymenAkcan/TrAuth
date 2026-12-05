@@ -1,4 +1,4 @@
-lang-version: 6
+lang-version: 7
 language-name: Español
 
 commands:
@@ -61,9 +61,9 @@ messages:
   title-captcha-sub: "<yellow>{question} = ?</yellow>"
 
   title-register: "<gold>REGISTRO</gold>"
-  title-register-sub: "<yellow>/{command} [contraseña] [contraseña]</yellow>"
+  title-register-sub: "<yellow>/{command} [contraseña] [contraseña]</yellow>{second}"
   title-login: "<gold>ENTRAR</gold>"
-  title-login-sub: "<yellow>/{command} [contraseña]</yellow>"
+  title-login-sub: "<yellow>/{command} [contraseña]</yellow>{second}"
   title-registered: "<green>¡REGISTRADO!</green>"
   title-registered-sub: "<gray>¡Bienvenido, diviértete!</gray>"
   title-logged-in: "<green>¡SESIÓN INICIADA!</green>"
