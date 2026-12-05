@@ -26,7 +26,7 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 - **Full pre-auth lockdown** - no movement, chat, commands, block breaking, item handling, inventory, damage or portals
 - **Multi-language** - English, Turkish, Russian and Spanish; even the command names follow the language (e.g. `/kayit` in Turkish, `/registro` in Spanish)
 - Timeout kick, attempt limit with lockout, weak-password blacklist, per-IP account limit and anti-bot join rate limit
-- Optional IP session auto-login, math captcha, sounds and big titles - all configurable
+- Optional IP session auto-login, math captcha, sounds, big titles and custom join/quit messages (`[+]` green / `[-]` red) - all configurable
 
 ## Commands
 

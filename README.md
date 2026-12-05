@@ -52,6 +52,7 @@ Non-ASCII command names automatically fall back to English (Minecraft commands a
 - Optional IP-based session auto-login (off by default - NAT caveat)
 - 4 bundled languages (`en`, `tr`, `ru`, `es`) - add more by dropping a file into `lang/`
 - Big on-screen titles + chat messages with sounds, all customizable
+- Custom join/quit chat messages (`[+]` green / `[-]` red)
 - Automatic `users.yml` backups (last 5) and optional bStats
 
 ## Permissions
