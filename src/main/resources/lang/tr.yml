@@ -1,9 +1,5 @@
-lang-version: 5
+lang-version: 6
 language-name: Türkçe
-
-# Oyuncu girince / çıkınca chat formatı
-join-message: "<green>[+]</green> <white>{player}</white>"
-quit-message: "<red>[-]</red> <white>{player}</white>"
 
 commands:
   register: kayit
@@ -20,6 +16,8 @@ messages:
   register-prompt: "<yellow>Önce kayıt olmalısın: <white>/{command} [şifre] [şifre]</white></yellow>"
   login-prompt: "<yellow>Önce giriş yapmalısın: <white>/{command} [şifre]</white></yellow>"
   prompt-blocked: "<yellow>Hareket etmeden önce <white>/{command}</white> yapmalısın!</yellow>"
+  join-message: "<green>[+]</green> <white>{player}</white>"
+  quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>{seconds} saniye içinde giriş yapmazsan atılacaksın!</red>"
   already-registered: "<red>Zaten kayıtlısın!</red>"
   not-registered: "<red>Henüz kayıtlı değilsin!</red>"

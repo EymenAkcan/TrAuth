@@ -458,6 +458,12 @@ public class AuthManager {
         captchaAttempts.remove(id);
         plugin.getAuthRoom().returnToGame(player);
         plugin.getStorage().clearPending(id);
+        // Announce the join only now - the player is really in the game.
+        var joinMessage = lang().msg("join-message", "player", player.getName());
+        for (Player online : Bukkit.getOnlinePlayers()) {
+            online.sendMessage(joinMessage);
+        }
+        Bukkit.getConsoleSender().sendMessage(joinMessage);
     }
 
     private String validatePassword(Player player, String password, String confirm) {

@@ -16,7 +16,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,6 +32,7 @@ public class LangManager {
             "admin-changepassword", "changepassword");
     private static final Title.Times TITLE_TIMES = Title.Times.times(
             Duration.ofMillis(500), Duration.ofSeconds(3), Duration.ofSeconds(1));
+
     private record SoundPlay(org.bukkit.Sound sound, float volume, float pitch) { }
 
     private static final Map<String, SoundPlay> TITLE_SOUNDS = Map.ofEntries(
@@ -55,6 +55,7 @@ public class LangManager {
 
     private final JavaPlugin plugin;
     private final YamlConfiguration lang;
+    private final YamlConfiguration defaults;
     private final String languageCode;
     private final MiniMessage mini = MiniMessage.miniMessage();
     private final Set<String> warnedCommands = ConcurrentHashMap.newKeySet();
@@ -74,10 +75,13 @@ public class LangManager {
         if (!file.exists()) {
             plugin.saveResource("lang/en.yml", false);
             file = new File(folder, "en.yml");
-            plugin.getLogger().warning("Language file '" + code + ".yml' not found, falling back to en.");
+            if (!code.equals("en")) {
+                plugin.getLogger().warning("Language file '" + code + ".yml' not found, falling back to en.");
+            }
             code = "en";
         }
         this.languageCode = code;
+        this.defaults = loadBundled(code);
         upgradeIfOutdated(file, code);
 
         try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
@@ -85,22 +89,27 @@ public class LangManager {
         } catch (IOException e) {
             throw new IllegalStateException("Could not load language file " + file, e);
         }
+        mergeMissing(file);
+    }
+
+    private YamlConfiguration loadBundled(String code) {
+        try (InputStream in = plugin.getResource("lang/" + code + ".yml")) {
+            if (in == null) {
+                return new YamlConfiguration();
+            }
+            return YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return new YamlConfiguration();
+        }
     }
 
     /**
-     * Replaces the local language file when the one bundled in the jar is
-     * newer (lang-version). The old file is kept as <name>.old so user
-     * customizations are never lost.
+     * Replaces the local file with the bundled one when the bundled file is
+     * newer (lang-version). The old file is kept as <name>.old.
      */
     private void upgradeIfOutdated(File file, String code) {
-        try (InputStream in = plugin.getResource("lang/" + code + ".yml")) {
-            if (in == null) {
-                return;
-            }
-            YamlConfiguration bundled = YamlConfiguration.loadConfiguration(
-                    new InputStreamReader(in, StandardCharsets.UTF_8));
-            int bundledVersion = bundled.getInt("lang-version", 1);
-
+        int bundledVersion = defaults.getInt("lang-version", 1);
+        try {
             YamlConfiguration existing;
             try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
                 existing = YamlConfiguration.loadConfiguration(reader);
@@ -109,7 +118,9 @@ public class LangManager {
                 Files.copy(file.toPath(), new File(file.getPath() + ".old").toPath(),
                         StandardCopyOption.REPLACE_EXISTING);
                 try (InputStream fresh = plugin.getResource("lang/" + code + ".yml")) {
-                    Files.copy(fresh, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    if (fresh != null) {
+                        Files.copy(fresh, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    }
                 }
                 plugin.getLogger().info("Updated language file " + file.getName() + " to version "
                         + bundledVersion + " (old file kept as " + file.getName() + ".old).");
@@ -119,12 +130,38 @@ public class LangManager {
         }
     }
 
+    /** Adds any message that exists in the bundled file but not in the local one. */
+    private void mergeMissing(File file) {
+        boolean changed = false;
+        for (String key : defaults.getKeys(true)) {
+            if (defaults.isConfigurationSection(key)) {
+                continue;
+            }
+            if (!lang.isSet(key)) {
+                lang.set(key, defaults.get(key));
+                changed = true;
+            }
+        }
+        if (changed) {
+            try {
+                lang.save(file);
+                plugin.getLogger().info("Added missing messages to " + file.getName() + ".");
+            } catch (IOException e) {
+                plugin.getLogger().warning("Could not save merged language file: " + e.getMessage());
+            }
+        }
+    }
+
     public String getLanguageCode() {
         return languageCode;
     }
 
     public String raw(String key) {
-        return lang.getString("messages." + key, "<red>[TrAuth] Missing message: " + key + "</red>");
+        String value = lang.getString("messages." + key);
+        if (value == null) {
+            value = defaults.getString("messages." + key);
+        }
+        return value == null ? "<red>[TrAuth] Missing message: " + key + "</red>" : value;
     }
 
     public Component msg(String key, String... placeholders) {
@@ -141,12 +178,19 @@ public class LangManager {
     }
 
     public String command(String key) {
-        return safeCommand(lang.getString("commands." + key), ENGLISH_COMMANDS.getOrDefault(key, key), key);
+        String configured = lang.getString("commands." + key);
+        if (configured == null) {
+            configured = defaults.getString("commands." + key);
+        }
+        return safeCommand(configured, ENGLISH_COMMANDS.getOrDefault(key, key), key);
     }
 
     public String adminCommand(String key) {
-        return safeCommand(lang.getString("admin-commands." + key),
-                ENGLISH_COMMANDS.getOrDefault("admin-" + key, key), "admin-" + key);
+        String configured = lang.getString("admin-commands." + key);
+        if (configured == null) {
+            configured = defaults.getString("admin-commands." + key);
+        }
+        return safeCommand(configured, ENGLISH_COMMANDS.getOrDefault("admin-" + key, key), "admin-" + key);
     }
 
     /**

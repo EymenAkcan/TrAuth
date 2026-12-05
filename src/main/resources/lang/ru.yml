@@ -1,9 +1,5 @@
-lang-version: 5
+lang-version: 6
 language-name: Русский
-
-# Формат чата при входе / выходе игрока
-join-message: "<green>[+]</green> <white>{player}</white>"
-quit-message: "<red>[-]</red> <white>{player}</white>"
 
 # Кириллические команды ненадёжны в Minecraft, поэтому для ru используются
 # английские имена команд, а сообщения - русские.
@@ -22,6 +18,8 @@ messages:
   register-prompt: "<yellow>Сначала зарегистрируйтесь: <white>/{command} [пароль] [пароль]</white></yellow>"
   login-prompt: "<yellow>Сначала войдите: <white>/{command} [пароль]</white></yellow>"
   prompt-blocked: "<yellow>Сначала выполните <white>/{command}</white>, чтобы двигаться!</yellow>"
+  join-message: "<green>[+]</green> <white>{player}</white>"
+  quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>Войдите в течение {seconds} секунд, иначе вы будете кикнуты!</red>"
   already-registered: "<red>Вы уже зарегистрированы!</red>"
   not-registered: "<red>Вы ещё не зарегистрированы!</red>"

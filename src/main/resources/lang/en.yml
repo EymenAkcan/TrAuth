@@ -1,9 +1,5 @@
-lang-version: 5
+lang-version: 6
 language-name: English
-
-# Chat format when a player joins / quits
-join-message: "<green>[+]</green> <white>{player}</white>"
-quit-message: "<red>[-]</red> <white>{player}</white>"
 
 # Command names for this language. Only these are registered at runtime.
 # Non-ASCII names are not reliable in Minecraft - if a name is not ASCII,
@@ -24,6 +20,8 @@ messages:
   register-prompt: "<yellow>You must register first: <white>/{command} [password] [password]</white></yellow>"
   login-prompt: "<yellow>You must login first: <white>/{command} [password]</white></yellow>"
   prompt-blocked: "<yellow>You must <white>/{command}</white> before you can move!</yellow>"
+  join-message: "<green>[+]</green> <white>{player}</white>"
+  quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>Login within {seconds} seconds or you will be kicked!</red>"
   already-registered: "<red>You are already registered!</red>"
   not-registered: "<red>You are not registered yet!</red>"

@@ -22,8 +22,10 @@ public class JoinQuitListener implements Listener {
         Player player = event.getPlayer();
         plugin.getAuthManager().handleJoin(player);
 
-        if (!player.isOnline()) {
-            // Kicked during auth (IP limit / anti-bot) - don't announce a join.
+        if (!player.isOnline() || plugin.getAuthManager().isPending(player)) {
+            // Kicked during auth, or still authenticating: the [+] message is
+            // sent from AuthManager.authenticate() after a successful login,
+            // never from inside the auth void world.
             event.joinMessage(null);
         } else {
             event.joinMessage(plugin.getLangManager().msg("join-message", "player", player.getName()));
@@ -36,7 +38,12 @@ public class JoinQuitListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
-        event.quitMessage(plugin.getLangManager().msg("quit-message", "player", event.getPlayer().getName()));
+        if (plugin.getAuthManager().isPending(event.getPlayer())) {
+            // Never authenticated - they were never really "in".
+            event.quitMessage(null);
+        } else {
+            event.quitMessage(plugin.getLangManager().msg("quit-message", "player", event.getPlayer().getName()));
+        }
         plugin.getAuthManager().handleQuit(event.getPlayer());
     }
 }

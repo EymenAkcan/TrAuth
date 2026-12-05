@@ -1,9 +1,5 @@
-lang-version: 5
+lang-version: 6
 language-name: Español
-
-# Formato de chat al entrar / salir un jugador
-join-message: "<green>[+]</green> <white>{player}</white>"
-quit-message: "<red>[-]</red> <white>{player}</white>"
 
 commands:
   register: registro
@@ -20,6 +16,8 @@ messages:
   register-prompt: "<yellow>Debes registrarte: <white>/{command} [contraseña] [contraseña]</white></yellow>"
   login-prompt: "<yellow>Debes iniciar sesión: <white>/{command} [contraseña]</white></yellow>"
   prompt-blocked: "<yellow>¡Debes <white>/{command}</white> antes de moverte!</yellow>"
+  join-message: "<green>[+]</green> <white>{player}</white>"
+  quit-message: "<red>[-]</red> <white>{player}</white>"
   timeout-warning: "<red>¡Inicia sesión en {seconds} segundos o serás expulsado!</red>"
   already-registered: "<red>¡Ya estás registrado!</red>"
   not-registered: "<red>¡Todavía no estás registrado!</red>"
