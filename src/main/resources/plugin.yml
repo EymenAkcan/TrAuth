@@ -19,7 +19,7 @@ permissions:
     default: op
   trauth.bypass-captcha:
     description: Bypass the math captcha
-    default: false
+    default: op
   trauth.bypass-anti-bot:
     description: Bypass the join rate limit
     default: op
