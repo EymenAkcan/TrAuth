@@ -4,17 +4,17 @@
 
 - **Name:** TrAuth
 - **Slug:** trauth
-- **Summary (max 256):** Lightweight authentication for cracked servers: Argon2id hashing, isolated void auth room, full pre-auth restrictions and multi-language commands.
+- **Summary (max 256):** Lock it down: Argon2id, isolated F3-proof auth room, full pre-login lockdown, crash-safe inventory/XP restore, anti-bot, captcha, per-IP limits, lockouts, titles & sounds, English/Turkish/Russian/Spanish. Paper/Purpur 1.21+.
 - **License:** MIT
 - **Loaders:** Paper, Purpur
-- **Game versions:** 26.3 (Java 25)
+- **Game versions:** 1.21 - 26.3
 - **Categories:** Management, Utility
 
 ## Description
 
 # TrAuth
 
-Secure authentication for **cracked** (offline-mode) Minecraft servers on Paper/Purpur 26.3+.
+Secure authentication for **cracked** (offline-mode) Minecraft servers on Paper/Purpur 1.21+.
 
 ## Why TrAuth?
 
@@ -33,9 +33,11 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 | Language | Player | Admin |
 |---|---|---|
 | `en` | `/register`, `/login` | `/authadmin unregister\|forcelogin\|changepassword\|reload` |
-| `tr` | `/kayit`, `/giris` | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` |
-| `ru` | `/регистрация`, `/вход` | `/authadmin ...` |
-| `es` | `/registro`, `/entrar` | `/autadmin ...` |
+| `tr` | `/kayit`, `/giris` (+ `/register`, `/login`) | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` + `/authadmin ...` |
+| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/админ удалить\|зайти\|сменитьпароль\|перезагрузить` + `/authadmin ...` |
+| `es` | `/registro`, `/entrar` (+ `/register`, `/login`) | `/autadmin desregistrar\|forzarentrada\|cambiarpassword\|recargar` + `/authadmin ...` |
+
+English commands are always registered as a second option. There are no short aliases.
 
 ## Permissions
 
@@ -43,7 +45,7 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 |---|---|---|
 | `trauth.admin` | op | Admin commands |
 | `trauth.bypass-ip-limit` | op | Bypass the per-IP account limit |
-| `trauth.bypass-captcha` | false | Bypass the math captcha |
+| `trauth.bypass-captcha` | op | Bypass the math captcha |
 | `trauth.bypass-anti-bot` | op | Bypass the join rate limit |
 
 ## Requirements
@@ -51,6 +53,15 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 - Paper or Purpur **1.21+** (tested on 1.21.11, 26.2 and 26.3)
 - Java **21+** (Paper 26.x itself requires Java 25)
 - `online-mode=false` (cracked server)
+
+## Changelog
+
+### 1.0.2
+- Admin commands are now bilingual: localized names plus English `/authadmin` as a second option
+- Russian admin commands: `/админ удалить|зайти|сменитьпароль|перезагрузить`
+- Russian player commands: `/регистрация`, `/вход`
+- English player commands always available as a second option in every language
+- Support Paper/Purpur 1.21+ with a single jar (tested on 1.21.11, 26.2, 26.3)
 
 ## Notes
 

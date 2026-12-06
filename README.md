@@ -18,7 +18,7 @@ $env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-25..."
 mvn package
 ```
 
-The shaded jar is written to `target/TrAuth-1.0.0.jar`.
+The shaded jar is written to `target/TrAuth-1.0.2.jar`.
 
 ## Install
 
@@ -32,12 +32,12 @@ The shaded jar is written to `target/TrAuth-1.0.0.jar`.
 | Language | Player | Admin |
 |---|---|---|
 | `en` | `/register`, `/login` | `/authadmin unregister\|forcelogin\|changepassword\|reload` |
-| `tr` | `/kayit`, `/giris` | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` |
-| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/authadmin ...` |
-| `es` | `/registro`, `/entrar` | `/autadmin desregistrar\|forzarentrada\|cambiarpassword\|recargar` |
+| `tr` | `/kayit`, `/giris` (+ `/register`, `/login`) | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` + `/authadmin ...` |
+| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/админ удалить\|зайти\|сменитьпароль\|перезагрузить` + `/authadmin ...` |
+| `es` | `/registro`, `/entrar` (+ `/register`, `/login`) | `/autadmin desregistrar\|forzarentrada\|cambiarpassword\|recargar` + `/authadmin ...` |
 
-Only the configured language's commands exist at runtime - there are no aliases.
-Non-ASCII command names automatically fall back to English (Minecraft commands are ASCII-only in practice).
+The configured language's commands are registered at runtime; the English commands
+are always available as a second option. There are no short aliases.
 
 ## Features
 
@@ -61,7 +61,7 @@ Non-ASCII command names automatically fall back to English (Minecraft commands a
 |---|---|---|
 | `trauth.admin` | op | Admin commands |
 | `trauth.bypass-ip-limit` | op | Bypass the per-IP account limit |
-| `trauth.bypass-captcha` | false | Bypass the math captcha |
+| `trauth.bypass-captcha` | op | Bypass the math captcha |
 | `trauth.bypass-anti-bot` | op | Bypass the join rate limit |
 
 ## Language files
@@ -72,7 +72,8 @@ version, the local file is upgraded automatically and the old one is kept as
 
 ## Notes
 
-- Command names must be ASCII; non-ASCII names fall back to English.
+- Non-ASCII command names (e.g. Cyrillic) work but may not be typeable on every
+  client - the English command is always registered as a second option.
 - Changing the language requires a restart (command names are registered at startup).
 - `config.yml` is never overwritten - new options fall back to their defaults until you add them manually.
 - First startup needs internet so Paper can download the Argon2 library (cached afterwards).
