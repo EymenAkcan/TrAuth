@@ -13,7 +13,7 @@
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <paper.api.version>26.3.build.273-stable</paper.api.version>
+        <paper.api.version>26.2.build.135-stable</paper.api.version>
         <bouncycastle.version>1.78.1</bouncycastle.version>
         <bstats.version>3.2.1</bstats.version>
     </properties>

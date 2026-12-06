@@ -48,7 +48,7 @@ On offline-mode servers anyone can join with any username - TrAuth makes sure on
 
 ## Requirements
 
-- Paper or Purpur **26.3+**
+- Paper or Purpur **26.2+**
 - Java **25**
 - `online-mode=false` (cracked server)
 

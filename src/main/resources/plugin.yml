@@ -1,7 +1,7 @@
 name: TrAuth
 version: '${project.version}'
 main: com.eymen.trauth.TrAuthPlugin
-api-version: '26.3'
+api-version: '26.2'
 author: Eymen
 description: Authentication plugin for cracked servers with per-language commands
 

@@ -5,7 +5,7 @@ with Argon2id password hashing, full pre-auth restrictions and a fully isolated 
 
 ## Requirements
 
-- Paper 26.3+ (also runs on Purpur 26.3+)
+- Paper 26.2+ (also runs on Purpur 26.2+)
 - Java 25
 - Cracked / offline-mode server (`online-mode=false`)
 
