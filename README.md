@@ -5,8 +5,8 @@ with Argon2id password hashing, full pre-auth restrictions and a fully isolated 
 
 ## Requirements
 
-- Paper 26.2+ (also runs on Purpur 26.2+)
-- Java 25
+- Paper 1.21+ (tested on 1.21.11, 26.2 and 26.3; also runs on Purpur)
+- Java 21+ (Paper 26.x itself needs Java 25)
 - Cracked / offline-mode server (`online-mode=false`)
 
 > On a premium (online-mode) server the plugin only shows a warning - auth is not needed there.
