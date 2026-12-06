@@ -1,70 +1,103 @@
-# Modrinth Listing Draft - TrAuth
+# Modrinth Listing - TrAuth
 
-## Basic info
-
-- **Name:** TrAuth
-- **Slug:** trauth
-- **Summary (max 256):** Lock it down: Argon2id, isolated F3-proof auth room, full pre-login lockdown, crash-safe inventory/XP restore, anti-bot, captcha, per-IP limits, lockouts, titles & sounds, English/Turkish/Russian/Spanish. Paper/Purpur 1.21+.
-- **License:** MIT
+- **Summary:** Lock it down: Argon2id, F3-proof auth room, full pre-login lockdown, crash-safe inventory/XP restore, anti-bot, captcha, per-IP limits, 4 languages. Paper/Purpur 1.21+.
 - **Loaders:** Paper, Purpur
 - **Game versions:** 1.21 - 26.3
+- **License:** MIT
 - **Categories:** Management, Utility
+- **Links:** Source: https://github.com/EymenAkcan/TrAuth · bStats: https://bstats.org/plugin/bukkit/TrAuth/35900
 
-## Description
+---
 
 # TrAuth
 
-Secure authentication for **cracked** (offline-mode) Minecraft servers on Paper/Purpur 1.21+.
+Secure authentication for Minecraft servers running on Paper/Purpur 1.21+.
 
-## Why TrAuth?
+On cracked servers anyone can join with any username. TrAuth makes sure only the
+real owner can play - Argon2id security, an isolated auth room and full lockdown
+until the player proves their identity.
 
-On offline-mode servers anyone can join with any username - TrAuth makes sure only the real owner can play:
+> **Türkçe**
+>
+> Paper/Purpur 1.21+ üzerinde çalışan Minecraft sunucuları için güvenli kimlik doğrulama.
+> Crack sunucularda herkes herhangi bir kullanıcı adıyla girebilir. TrAuth, sadece gerçek
+> sahibin oynayabildiğinden emin olur - Argon2id güvenliği, izole auth odası ve oyuncu
+> kimliğini kanıtlayana kadar tam kısıtlama.
+
+## Compatibility / Uyumluluk
+
+- **Paper and Purpur 1.21+** - a single jar for all versions
+- Java **21+** (Paper 26.x requires Java 25 to run)
+
+> **Türkçe**
+>
+> - **Paper ve Purpur 1.21+** - tüm sürümler için tek jar
+> - Java **21+** (Paper 26.x çalışmak için Java 25 gerekli)
+
+## Features / Özellikler
 
 - **Argon2id** password hashing (OWASP recommended) - passwords are never stored in plain text
-- **Isolated auth room** - while logging in you are moved to a separate void world on an invisible barrier platform, so your real base location can never be leaked (not even via F3)
+- **Isolated auth room** - while logging in you are teleported to a separate void world on an invisible barrier platform; your real base location can never leak (not even via F3)
 - **Everything is protected** - inventory, armor, offhand and XP are taken before login and given back afterwards (crash-safe, persisted to disk)
-- **Full pre-auth lockdown** - no movement, chat, commands, block breaking, item handling, inventory, damage or portals
-- **Multi-language** - English, Turkish, Russian and Spanish; even the command names follow the language (e.g. `/kayit` in Turkish, `/registro` in Spanish)
-- Timeout kick, attempt limit with lockout, weak-password blacklist, per-IP account limit and anti-bot join rate limit
+- **Full pre-login lockdown** - no movement, chat, commands, block breaking, item usage, inventory, damage or portals
+- **Multi-language** - English, Turkish, Russian and Spanish; even command names change with the language (e.g. `/kayit` in Turkish, `/registro` in Spanish). English commands always work as a second option.
+- Timeout kick, attempt limit + lockout, weak password blacklist, per-IP account limit and anti-bot join rate limit
 - Optional IP session auto-login, math captcha, sounds, big titles and custom join/quit messages (`[+]` green / `[-]` red) - all configurable
 
-## Commands
+> **Türkçe**
+>
+> - **Argon2id** şifre hash'leme (OWASP önerisi) - şifreler asla düz metin saklanmaz
+> - **İzole auth odası** - giriş sırasında ayrı bir void dünyasına, görünmez barrier platforma ışınlanırsın; gerçek üs konumun asla sızmaz (F3 ile bile)
+> - **Her şey korunur** - envanter, zırh, offhand ve XP giriş öncesi alınır, sonrasında geri verilir (çökme güvenli, diske yazılır)
+> - **Giriş öncesi tam kısıtlama** - hareket, chat, komutlar, blok kırma, item kullanımı, envanter, hasar ve portal yok
+> - **Çok dilli** - İngilizce, Türkçe, Rusça ve İspanyolca; komut adları bile dile göre değişir (örn. Türkçede `/kayit`, İspanyolcada `/registro`). İngilizce komutlar her zaman ikinci seçenek olarak çalışır.
+> - Timeout kick, deneme limiti + kilitlenme, zayıf şifre kara listesi, IP başına hesap limiti ve anti-bot giriş hız limiti
+> - Opsiyonel IP session otomatik giriş, matematik captcha, sesler, büyük title'lar ve özel join/quit mesajları (`[+]` yeşil / `[-]` kırmızı) - hepsi ayarlanabilir
 
-| Language | Player | Admin |
+## Commands / Komutlar
+
+| Language / Dil | Player / Oyuncu | Admin |
 |---|---|---|
-| `en` | `/register`, `/login` | `/authadmin unregister\|forcelogin\|changepassword\|reload` |
-| `tr` | `/kayit`, `/giris` (+ `/register`, `/login`) | `/yetkili kayitsil\|zorlagiris\|sifredegistir\|yenile` + `/authadmin ...` |
-| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/админ удалить\|зайти\|сменитьпароль\|перезагрузить` + `/authadmin ...` |
-| `es` | `/registro`, `/entrar` (+ `/register`, `/login`) | `/autadmin desregistrar\|forzarentrada\|cambiarpassword\|recargar` + `/authadmin ...` |
+| `en` | `/register`, `/login` | `/authadmin <unregister\|forcelogin\|changepassword\|reload>` |
+| `tr` | `/kayit`, `/giris` (+ `/register`, `/login`) | `/yetkili <kayitsil\|zorlagiris\|sifredegistir\|yenile>` + `/authadmin ...` |
+| `ru` | `/регистрация`, `/вход` (+ `/register`, `/login`) | `/админ <удалить\|зайти\|сменитьпароль\|перезагрузить>` + `/authadmin ...` |
+| `es` | `/registro`, `/entrar` (+ `/register`, `/login`) | `/autadmin <desregistrar\|forzarentrada\|cambiarpassword\|recargar>` + `/authadmin ...` |
 
-English commands are always registered as a second option. There are no short aliases.
+## Permissions / İzinler
 
-## Permissions
-
-| Permission | Default | Description |
+| Permission / İzin | Default / Varsayılan | Description / Açıklama |
 |---|---|---|
-| `trauth.admin` | op | Admin commands |
-| `trauth.bypass-ip-limit` | op | Bypass the per-IP account limit |
-| `trauth.bypass-captcha` | op | Bypass the math captcha |
-| `trauth.bypass-anti-bot` | op | Bypass the join rate limit |
+| `trauth.admin` | op | Admin commands / Admin komutları |
+| `trauth.bypass-ip-limit` | op | Bypass the per-IP account limit / IP başına hesap limitini atla |
+| `trauth.bypass-captcha` | op | Bypass the math captcha / Matematik captcha'yı atla |
+| `trauth.bypass-anti-bot` | op | Bypass the join rate limit / Giriş hız limitini atla |
 
-## Requirements
+## Installation / Kurulum
 
-- Paper or Purpur **1.21+** (tested on 1.21.11, 26.2 and 26.3)
-- Java **21+** (Paper 26.x itself requires Java 25)
-- `online-mode=false` (cracked server)
+1. Drop the jar into `plugins/`
+2. Start the server once - `plugins/TrAuth/` with `config.yml` and `lang/` is generated
+3. Edit `plugins/TrAuth/config.yml` (language, timeout, limits, ...)
+4. Restart
 
-## Changelog
+> **Türkçe**
+>
+> 1. Jar'ı `plugins/` klasörüne at
+> 2. Sunucuyu bir kez başlat - `plugins/TrAuth/` içinde `config.yml` ve `lang/` oluşur
+> 3. `plugins/TrAuth/config.yml`'i düzenle (dil, timeout, limitler...)
+> 4. Yeniden başlat
 
-### 1.0.2
-- Admin commands are now bilingual: localized names plus English `/authadmin` as a second option
-- Russian admin commands: `/админ удалить|зайти|сменитьпароль|перезагрузить`
-- Russian player commands: `/регистрация`, `/вход`
-- English player commands always available as a second option in every language
-- Support Paper/Purpur 1.21+ with a single jar (tested on 1.21.11, 26.2, 26.3)
+## Live Stats / Canlı İstatistikler
 
-## Notes
+![bStats](https://bstats.org/signatures/bukkit/TrAuth.svg)
 
-- Changing the language requires a restart.
+## Notes / Notlar
+
+- The auth room is a separate void world (`trauth_auth`) - players return to their exact position after login.
+- Language files are versioned and update automatically (the old file is kept as `.old`).
 - `config.yml` is never overwritten by updates.
-- First startup needs internet once (Argon2 library download, cached afterwards).
+
+> **Türkçe**
+>
+> - Auth odası ayrı bir void dünyadır (`trauth_auth`) - oyuncular girişten sonra tam konumlarına döner.
+> - Dil dosyaları sürümlüdür ve otomatik güncellenir (eski dosya `.old` olarak saklanır).
+> - `config.yml` güncellemelerle asla üzerine yazılmaz.
