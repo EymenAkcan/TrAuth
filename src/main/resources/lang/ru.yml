@@ -1,16 +1,16 @@
-lang-version: 8
+lang-version: 9
 language-name: Русский
 
 commands:
   register: регистрация
   login: вход
-  admin: authadmin
+  admin: админ
 
 admin-commands:
-  unregister: unregister
-  forcelogin: forcelogin
-  changepassword: changepassword
-  reload: reload
+  unregister: удалить
+  forcelogin: зайти
+  changepassword: сменитьпароль
+  reload: перезагрузить
 
 messages:
   register-prompt: "<yellow>Сначала зарегистрируйтесь: <white>/{command} [пароль] [пароль]</white>{second}</yellow>"

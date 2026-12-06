@@ -17,8 +17,8 @@ import java.util.Set;
 
 /**
  * Registers only the configured language's commands at runtime - plus the
- * full English commands as a second option for every non-English language.
- * There are no short aliases.
+ * full English commands (player and admin) as a second option for every
+ * non-English language. There are no short aliases.
  */
 public class CommandRegistrar {
 
@@ -49,45 +49,19 @@ public class CommandRegistrar {
                 registerLoginCommand(commands, name);
             }
 
-            LiteralArgumentBuilder<CommandSourceStack> admin =
-                    LiteralArgumentBuilder.<CommandSourceStack>literal(lang.command("admin"))
-                            .requires(source -> source.getSender().hasPermission("trauth.admin"))
-                            .executes(ctx -> sendAdminUsage(ctx.getSource().getSender()))
-                            .then(LiteralArgumentBuilder.<CommandSourceStack>literal(lang.adminCommand("unregister"))
-                                    .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
-                                            .executes(ctx -> {
-                                                plugin.getAuthManager().adminUnregister(ctx.getSource().getSender(),
-                                                        StringArgumentType.getString(ctx, "player"));
-                                                return 1;
-                                            })))
-                            .then(LiteralArgumentBuilder.<CommandSourceStack>literal(lang.adminCommand("forcelogin"))
-                                    .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
-                                            .executes(ctx -> {
-                                                plugin.getAuthManager().adminForceLogin(ctx.getSource().getSender(),
-                                                        StringArgumentType.getString(ctx, "player"));
-                                                return 1;
-                                            })))
-                            .then(LiteralArgumentBuilder.<CommandSourceStack>literal(lang.adminCommand("changepassword"))
-                                    .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
-                                            .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.word())
-                                                    .executes(ctx -> {
-                                                        plugin.getAuthManager().adminChangePassword(ctx.getSource().getSender(),
-                                                                StringArgumentType.getString(ctx, "player"),
-                                                                StringArgumentType.getString(ctx, "password"));
-                                                        return 1;
-                                                    }))))
-                            .then(LiteralArgumentBuilder.<CommandSourceStack>literal(lang.adminCommand("reload"))
-                                    .executes(ctx -> {
-                                        CommandSender sender = ctx.getSource().getSender();
-                                        boolean languageChanged = plugin.reloadAll();
-                                        sender.sendMessage(plugin.getLangManager().msg("reload-success"));
-                                        if (languageChanged) {
-                                            sender.sendMessage(plugin.getLangManager().msg("restart-required"));
-                                        }
-                                        return 1;
-                                    }));
-
-            registerSafe(commands, admin.build(), "TrAuth admin command");
+            Set<String> adminRoots = new LinkedHashSet<>();
+            adminRoots.add(lang.command("admin"));
+            if (!lang.getLanguageCode().equals("en")) {
+                adminRoots.add("authadmin");
+            }
+            for (String root : adminRoots) {
+                boolean english = root.equals("authadmin") && !lang.command("admin").equals("authadmin");
+                registerAdminCommand(commands, root,
+                        english ? "unregister" : lang.adminCommand("unregister"),
+                        english ? "forcelogin" : lang.adminCommand("forcelogin"),
+                        english ? "changepassword" : lang.adminCommand("changepassword"),
+                        english ? "reload" : lang.adminCommand("reload"));
+            }
         });
     }
 
@@ -131,6 +105,60 @@ public class CommandRegistrar {
                 "Login to your account");
     }
 
+    private void registerAdminCommand(Commands commands, String root,
+                                      String unregister, String forcelogin,
+                                      String changepassword, String reload) {
+        LangManager lang = plugin.getLangManager();
+        LiteralArgumentBuilder<CommandSourceStack> admin =
+                LiteralArgumentBuilder.<CommandSourceStack>literal(root)
+                        .requires(source -> source.getSender().hasPermission("trauth.admin"))
+                        .executes(ctx -> {
+                            CommandSender sender = ctx.getSource().getSender();
+                            sender.sendMessage(lang.msg("admin-usage",
+                                    "command", root,
+                                    "unregister", unregister,
+                                    "forcelogin", forcelogin,
+                                    "changepassword", changepassword,
+                                    "reload", reload));
+                            return 1;
+                        })
+                        .then(LiteralArgumentBuilder.<CommandSourceStack>literal(unregister)
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
+                                        .executes(ctx -> {
+                                            plugin.getAuthManager().adminUnregister(ctx.getSource().getSender(),
+                                                    StringArgumentType.getString(ctx, "player"));
+                                            return 1;
+                                        })))
+                        .then(LiteralArgumentBuilder.<CommandSourceStack>literal(forcelogin)
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
+                                        .executes(ctx -> {
+                                            plugin.getAuthManager().adminForceLogin(ctx.getSource().getSender(),
+                                                    StringArgumentType.getString(ctx, "player"));
+                                            return 1;
+                                        })))
+                        .then(LiteralArgumentBuilder.<CommandSourceStack>literal(changepassword)
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("player", StringArgumentType.word())
+                                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("password", StringArgumentType.word())
+                                                .executes(ctx -> {
+                                                    plugin.getAuthManager().adminChangePassword(ctx.getSource().getSender(),
+                                                            StringArgumentType.getString(ctx, "player"),
+                                                            StringArgumentType.getString(ctx, "password"));
+                                                    return 1;
+                                                }))))
+                        .then(LiteralArgumentBuilder.<CommandSourceStack>literal(reload)
+                                .executes(ctx -> {
+                                    CommandSender sender = ctx.getSource().getSender();
+                                    boolean languageChanged = plugin.reloadAll();
+                                    sender.sendMessage(plugin.getLangManager().msg("reload-success"));
+                                    if (languageChanged) {
+                                        sender.sendMessage(plugin.getLangManager().msg("restart-required"));
+                                    }
+                                    return 1;
+                                }));
+
+        registerSafe(commands, admin.build(), "TrAuth admin command");
+    }
+
     /**
      * One broken command name (e.g. an unsupported non-ASCII literal) must not
      * break the registration of the others.
@@ -142,16 +170,5 @@ public class CommandRegistrar {
             plugin.getLogger().warning("Could not register command '/" + node.getLiteral()
                     + "': " + e.getMessage() + " - the English command still works.");
         }
-    }
-
-    private int sendAdminUsage(CommandSender sender) {
-        LangManager lang = plugin.getLangManager();
-        sender.sendMessage(lang.msg("admin-usage",
-                "command", lang.command("admin"),
-                "unregister", lang.adminCommand("unregister"),
-                "forcelogin", lang.adminCommand("forcelogin"),
-                "changepassword", lang.adminCommand("changepassword"),
-                "reload", lang.adminCommand("reload")));
-        return 1;
     }
 }
